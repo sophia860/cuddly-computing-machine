@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>StockSignal — Real-time ADHD medication stock in NYC</title>
+  <meta name="description" content="Real-time pharmacy stock reports for ADHD medication in NYC. Crowdsourced by patients, alerted in seconds." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" aria-label="Primary">
+  <a href="#" class="nav-brand">
+    <span class="nav-dot" aria-hidden="true"></span>
+    StockSignal
+  </a>
+  <div class="nav-links">
+    <a href="#problem">Problem</a>
+    <a href="#map">Map</a>
+    <a href="#cta">Get alerts</a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" role="banner">
+  <div class="hero-meta">
+    <div class="hero-meta-block">
+      <div class="hero-meta-label">Live · NYC</div>
+      <div class="hero-meta-value" data-counter="" data-end="1247">0</div>
+    </div>
+    <div class="hero-meta-block" style="text-align: right;">
+      <div class="hero-meta-label">Reports · 24h</div>
+      <div class="hero-meta-value" id="last-report">just now</div>
+    </div>
+  </div>
+
+  <h1 class="hero-headline" aria-label="Find your meds. Before they're gone.">
+    <span class="word-line"><span class="word"><span class="word-inner">Find</span></span> <span class="word"><span class="word-inner">your</span></span></span>
+    <span class="word-line"><span class="word"><span class="word-inner">meds.</span></span></span>
+    <span class="word-line"><span class="word"><span class="word-inner"><em>Before</em></span></span> <span class="word"><span class="word-inner"><em>they're</em></span></span></span>
+    <span class="word-line"><span class="word"><span class="word-inner"><em>gone.</em></span></span></span>
+  </h1>
+
+  <div class="hero-bottom">
+    <p class="hero-sub">Real-time pharmacy stock reports for ADHD medication in NYC. Crowdsourced by patients, alerted in seconds.</p>
+    <a href="#cta" class="cta">
+      Get alerts
+      <span class="cta-arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+
+  <div class="ticker" aria-label="Live stock ticker">
+    <div class="ticker-track" id="ticker-track"></div>
+  </div>
+</header>
+
+<!-- ============ PROBLEM ============ -->
+<section class="section problem" id="problem">
+  <div class="section-label">The problem</div>
+  <div class="problem-grid">
+    <h2 class="problem-headline">Calling fourteen pharmacies <em>shouldn't be</em> a monthly ritual.</h2>
+    <div class="problem-stats">
+      <div class="stat">
+        <div class="stat-num">$50</div>
+        <div class="stat-label">Per search · existing solution</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">3.2hrs</div>
+        <div class="stat-label">Average time spent finding meds</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">87%</div>
+        <div class="stat-label">Of NYC patients hit a stockout in 2025</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">14M+</div>
+        <div class="stat-label">US adults on stimulants for ADHD</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MAP ============ -->
+<section class="section map-section" id="map">
+  <div class="section-label">Live · last 24h</div>
+  <div class="map-header">
+    <h2 class="map-title">Vyvanse 30mg, Manhattan and Brooklyn — refreshed every minute.</h2>
+    <div class="map-legend">
+      <div class="map-legend-item"><span class="map-legend-dot in"></span><span>In stock</span></div>
+      <div class="map-legend-item"><span class="map-legend-dot low"></span><span>Low</span></div>
+      <div class="map-legend-item"><span class="map-legend-dot out"></span><span>Out</span></div>
+    </div>
+  </div>
+
+  <div class="map-wrap">
+    <svg class="map-svg" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NYC neighborhood stock map">
+      <defs>
+        <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M 40 0 L 0 0 0 40" class="map-svg-bg"></path>
+        </pattern>
+      </defs>
+      <rect width="800" height="500" fill="url(#grid)"></rect>
+
+      <!-- Manhattan (stylised vertical island) -->
+      <path class="map-borough" d="M 280 60 Q 290 80 295 120 L 305 200 Q 308 260 312 320 L 318 400 Q 320 430 310 445 L 285 445 Q 275 430 270 400 L 260 320 Q 255 260 252 200 L 248 120 Q 252 80 265 60 Z"></path>
+      <text x="285" y="78" class="map-label" text-anchor="middle">Manhattan</text>
+
+      <!-- Brooklyn -->
+      <path class="map-borough" d="M 360 360 Q 420 340 500 360 Q 580 380 620 430 Q 600 470 520 475 Q 440 475 380 460 Q 350 440 360 360 Z"></path>
+      <text x="490" y="425" class="map-label" text-anchor="middle">Brooklyn</text>
+
+      <!-- Queens -->
+      <path class="map-borough" d="M 430 200 Q 520 180 620 210 Q 700 230 720 290 Q 700 340 630 350 Q 540 355 470 340 Q 420 320 410 270 Q 410 230 430 200 Z"></path>
+      <text x="565" y="280" class="map-label" text-anchor="middle">Queens</text>
+
+      <!-- Bronx -->
+      <path class="map-borough" d="M 280 40 Q 360 30 460 50 Q 510 70 500 110 Q 470 140 410 145 Q 350 145 310 130 Q 285 110 280 80 Z"></path>
+      <text x="395" y="95" class="map-label" text-anchor="middle">Bronx</text>
+
+      <!-- Pharmacy dots — populated via JS -->
+      <g id="map-dots"></g>
+    </svg>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="section cta-section" id="cta">
+  <div class="section-label">Get alerts</div>
+  <div class="cta-grid">
+    <h2 class="cta-headline">Know the moment your <em>pharmacy</em> restocks.</h2>
+    <form class="cta-form" id="alert-form" novalidate>
+      <label class="cta-field">
+        <span class="cta-field-label">Medication</span>
+        <input type="text" name="med" placeholder="e.g. Vyvanse 30mg" required />
+      </label>
+      <label class="cta-field">
+        <span class="cta-field-label">Email</span>
+        <input type="email" name="email" placeholder="you@domain.com" required />
+      </label>
+      <button type="submit" class="cta">
+        Notify me
+        <span class="cta-arrow" aria-hidden="true">→</span>
+      </button>
+      <p class="cta-note" id="cta-note" aria-live="polite">Free · No spam · Unsubscribe anytime.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-row">
+    <div>© <span id="year">2025</span> StockSignal · NYC</div>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
